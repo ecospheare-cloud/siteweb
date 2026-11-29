@@ -173,6 +173,13 @@
       #ecospheare-business-card-raphael .eco-socials{gap:6px;flex-wrap:wrap;max-width:94px}
     }
     @media(prefers-reduced-motion:reduce){#ecospheare-business-card-raphael .eco-card{transition:none}}
+
+    #ecospheare-business-card-raphael .eco-card{animation:eco-float-raphael 7s ease-in-out infinite;translate:0 0;rotate:0deg}
+    #ecospheare-business-card-raphael .eco-card:hover,#ecospheare-business-card-raphael .eco-card:focus-within{animation-play-state:paused}
+    @keyframes eco-float-raphael{0%,100%{translate:0 0;rotate:-.35deg}50%{translate:0 -6px;rotate:.35deg}}
+    @media(max-width:560px){#ecospheare-business-card-raphael .eco-card{animation-name:eco-float-mobile-raphael}}
+    @keyframes eco-float-mobile-raphael{0%,100%{translate:0 0;rotate:-.15deg}50%{translate:0 -4px;rotate:.15deg}}
+    @media(prefers-reduced-motion:reduce){#ecospheare-business-card-raphael .eco-card{animation:none;translate:none;rotate:none}}
   </style>
   <div class="eco-stage">
     <div class="eco-card" data-face="front" aria-label="Carte recto verso Ecospheare">

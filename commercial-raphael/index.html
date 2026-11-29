@@ -18,12 +18,12 @@
   <style>
     html{box-sizing:border-box;background:#0b1929;color-scheme:dark}
     *,*::before,*::after{box-sizing:inherit}
-    body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:20px;background:radial-gradient(ellipse at 70% 15%,#193554 0,transparent 58%),#0b1929;font-family:Arial,sans-serif}
+    body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:clamp(12px,3vw,24px);background:radial-gradient(ellipse at 70% 15%,#193554 0,transparent 58%),#0b1929;font-family:Arial,sans-serif}
     main{width:100%;max-width:760px;min-width:0}
     #ecospheare-business-card-raphael :is(button,a){cursor:pointer}
     #ecospheare-business-card-raphael :is(button,a,input):focus-visible{outline:3px solid #497bc4;outline-offset:4px;box-shadow:0 0 0 2px #f2f0e8}
     #ecospheare-business-card-raphael .eco-local-icon{display:inline-block;font-family:Arial,sans-serif;font-style:normal;font-size:18px;line-height:1;flex:none}
-    @media(max-width:480px){body{padding:20px 12px}}
+    @media(max-width:560px){body{padding:12px;align-items:start}main{margin:auto 0}}
   </style>
 </head>
 <body>
@@ -137,6 +137,42 @@
       #ecospheare-business-card-raphael .eco-networks{justify-content:space-between;gap:12px}
       #ecospheare-business-card-raphael .eco-network+.eco-network{padding-left:16px}
     }
+
+    #ecospheare-business-card-raphael .eco-stage{perspective:1400px;-webkit-perspective:1400px;padding:16px 0 24px}
+    #ecospheare-business-card-raphael .eco-card{display:grid;aspect-ratio:auto;min-height:420px;-webkit-transform-style:preserve-3d;transform-style:preserve-3d;transition:transform .65s cubic-bezier(.22,.7,.16,1)}
+    #ecospheare-business-card-raphael .eco-face{position:relative;inset:auto;grid-area:1/1;min-width:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+    #ecospheare-business-card-raphael .eco-front{transform:rotateY(0deg) translateZ(1px)}
+    #ecospheare-business-card-raphael .eco-back{transform:rotateY(180deg) translateZ(1px)}
+    #ecospheare-business-card-raphael .eco-socials a{min-width:44px;min-height:44px}
+    @container(max-width:560px){
+      #ecospheare-business-card-raphael .eco-card{aspect-ratio:auto;min-height:410px}
+      #ecospheare-business-card-raphael .eco-face{padding:24px 20px;gap:20px}
+      #ecospheare-business-card-raphael .eco-top{flex-wrap:wrap;gap:14px}
+      #ecospheare-business-card-raphael .eco-brand-icon{width:25px;height:30px}
+      #ecospheare-business-card-raphael .eco-wordmark{width:135px}
+      #ecospheare-business-card-raphael .eco-agency{font-size:25px}
+      #ecospheare-business-card-raphael .eco-edition{font-size:11px}
+      #ecospheare-business-card-raphael .eco-front-copy{padding:20px 0}
+      #ecospheare-business-card-raphael .eco-front-copy p{font-size:clamp(32px,9cqw,48px)}
+      #ecospheare-business-card-raphael .eco-front-copy em{font-size:clamp(42px,12cqw,62px)}
+      #ecospheare-business-card-raphael .eco-specialties{font-size:11px;flex-wrap:wrap;gap:8px;padding-bottom:0}
+      #ecospheare-business-card-raphael .eco-bottom{font-size:14px;padding-top:16px}
+      #ecospheare-business-card-raphael .eco-back-content{display:flex;flex-direction:column;align-items:stretch;gap:22px;padding:0;flex:1}
+      #ecospheare-business-card-raphael .eco-back-eyebrow{font-size:11px;margin:0 0 14px}
+      #ecospheare-business-card-raphael .eco-identity{flex-direction:row;align-items:center;gap:14px}
+      #ecospheare-business-card-raphael .eco-portrait{width:66px;height:82px}
+      #ecospheare-business-card-raphael .eco-name{font-size:clamp(22px,6.5cqw,30px);margin:0 0 8px;overflow-wrap:normal}
+      #ecospheare-business-card-raphael .eco-role{font-size:12px}
+      #ecospheare-business-card-raphael .eco-invitation{display:none}
+      #ecospheare-business-card-raphael .eco-scan{flex-direction:row;align-self:stretch;justify-content:flex-start;gap:16px}
+      #ecospheare-business-card-raphael .eco-qr-link{width:98px;flex:none}
+      #ecospheare-business-card-raphael .eco-qr-caption{font-size:12px;text-align:left}
+      #ecospheare-business-card-raphael .eco-back-bottom{grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;padding-top:18px}
+      #ecospheare-business-card-raphael .eco-contact{font-size:13px;gap:10px}
+      #ecospheare-business-card-raphael .eco-network p{display:none}
+      #ecospheare-business-card-raphael .eco-socials{gap:6px;flex-wrap:wrap;max-width:94px}
+    }
+    @media(prefers-reduced-motion:reduce){#ecospheare-business-card-raphael .eco-card{transition:none}}
   </style>
   <div class="eco-stage">
     <div class="eco-card" data-face="front" aria-label="Carte recto verso Ecospheare">
